@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sandrinha • Catálogo Artesanal</title>
+  <!-- Meta descrição e Open Graph atualizados -->
+  <meta name="description" content="Descubra películas 3D e adesivos artesanais para unhas inspirados no luxo acessível de sandrinha.peliculas3d."/>
+  <meta property="og:title" content="Sandrinha peliculas3d – Películas 3D de Luxo"/>
+  <meta property="og:description" content="Coleções exclusivas de películas 3D, pedrarias e adesivos de unhas artesanais."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="assets/og-default.jpg" />
+  <meta property="og:url" content="" />
+  <!-- Open Graph image dimensions as recommended (>=1200x630) -->
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <!-- Twitter card for large images -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Canonical URL will be set via JS to reflect the current page -->
+  <link rel="canonical" href="" id="canonicalLink" />
+  <!-- Manifest e cor do tema para PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0d6efd" />
+  <!-- Paleta base e tokens de design estão em style.css -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Bootstrap 5 opcional para grid/utilitários. Pode ser removido facilmente. -->
+
+  <!-- Atualização dinâmica de og:url, canonical e Schema.org foi movida para meta.js
+       para permitir uma CSP sem 'unsafe-inline'. -->
+  <script src="meta.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <!-- Cabeçalho acessível -->
+  <header class="header">
+    <!-- Tornamos o logotipo um link para a página inicial para melhorar a navegação e o SEO -->
+    <!-- Ajuste da aria-label para refletir corretamente a marca -->
+    <a href="index.html" class="logo" aria-label="Sandrinha Películas 3D">Sandrinha</a>
+
+    <form id="searchForm" class="search-box" role="search" aria-label="Buscar produtos">
+      <label class="sr-only" for="search">Buscar produtos</label>
+      <!-- Campo de busca principal -->
+      <input id="search" name="q" type="search" placeholder="Buscar produtos" autocomplete="off" />
+      <!-- Botão para limpar a busca. É exibido apenas quando há texto no campo -->
+      <button type="button" id="btnClearSearch" class="icon-btn clear-search" aria-label="Limpar busca" style="display:none;">
+        <!-- Símbolo de X simples para fechar -->
+        ✖
+      </button>
+      <!-- Botão de envio da busca -->
+      <button id="btnSearch" type="submit" class="btn" aria-label="Buscar">🔍</button>
+    </form>
+
+    <!-- Ações: contato/cadastro transformadas em links -->
+    <nav class="actions" aria-label="Ações">
+      <!-- Ícone de telefone para a página de contato -->
+      <a class="icon-btn" id="q2ContactLink" href="contato.html" aria-label="Contato">📞</a>
+      <a class="icon-btn" id="q2AccountLink" href="cadastro.html" aria-label="Minha conta">👤</a>
+      <!-- Carrinho com contador e live region -->
+      <button class="icon-btn cart-btn" id="btnCart" aria-label="Abrir carrinho">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-count" id="cartCount" aria-live="polite" aria-atomic="true">0</span>
+      </button>
+      <!-- Alternador de modo (claro/escuro) -->
+      <button class="icon-btn" id="themeToggle" aria-label="Alternar tema">
+        <span aria-hidden="true">🌓</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Navegação principal (links para páginas) -->
+  <nav class="q2-main-nav" aria-label="Navegação principal">
+    <a href="index.html" class="q2-nav-link" aria-current="page">Home</a>
+    <a href="#catalog" class="q2-nav-link">Catálogo</a>
+    <!-- Padroniza o texto do link do fórum na navegação -->
+    <a href="forum.html" class="q2-nav-link">Fórum</a>
+    <a href="cadastro.html" id="v3RegisterLink" class="q2-nav-link">Cadastro</a>
+    <!-- Link do admin será exibido apenas quando o usuário estiver logado como admin -->
+    <a href="admin.html" id="v3AdminLink" class="q2-nav-link" style="display:none;">Admin</a>
+    <a href="profile.html" id="v3ProfileLink" class="q2-nav-link" style="display:none;">Perfil</a>
+    <span id="v3Greeting" class="q2-nav-link" style="display:none;"></span>
+    <!-- Link para login -->
+    <a href="login.html" id="v3LoginLink" class="q2-nav-link">Login</a>
+    <!-- Botão de sair (aparece somente quando logado) -->
+    <button id="v3LogoutBtn" class="q2-nav-link btn-link" style="display:none;">Sair</button>
+  </nav>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- Hero de apresentação -->
+    <section class="hero" aria-label="Apresentação">
+      <div class="hero-inner">
+        <h1 class="hero-title">Películas de unhas 3D adesivos</h1>
+        <p class="hero-subtitle">Descubra coleções delicadas com um toque de luxo acessível.</p>
+        <a href="#catalog" class="btn primary hero-cta">Ver catálogo</a>
+      </div>
+    </section>
+
+    <div class="catalog-container">
+      <!-- Área de filtros -->
+      <aside id="filters" class="filters" aria-label="Filtros">
+        <h2 class="filters-title">Filtrar</h2>
+        <div class="filter-group">
+          <button class="filter-toggle" type="button" aria-expanded="true" aria-controls="filterTags">Coleções/Temas</button>
+          <div id="filterTags" class="filter-options"></div>
+        </div>
+        <div class="filter-group">
+          <button class="filter-toggle" type="button" aria-expanded="true" aria-controls="filterPrice">Faixa de preço</button>
+          <div id="filterPrice" class="filter-options">
+            <label><span>De</span><input type="number" id="priceMin" placeholder="0" min="0" /></label>
+            <label><span>Até</span><input type="number" id="priceMax" placeholder="∞" min="0" /></label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <button class="filter-toggle" type="button" aria-expanded="true" aria-controls="filterRating">Avaliação mínima</button>
+          <div id="filterRating" class="filter-options">
+            <label><input type="radio" name="ratingMin" value="0" checked /> Todas</label>
+            <label><input type="radio" name="ratingMin" value="4" /> 4★+</label>
+            <label><input type="radio" name="ratingMin" value="3" /> 3★+</label>
+            <label><input type="radio" name="ratingMin" value="2" /> 2★+</label>
+            <label><input type="radio" name="ratingMin" value="1" /> 1★+</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <button class="filter-toggle" type="button" aria-expanded="true" aria-controls="filterStock">Disponibilidade</button>
+          <div id="filterStock" class="filter-options">
+            <label><input type="checkbox" id="inStock" checked /> Disponível</label>
+          </div>
+        </div>
+        <button class="btn outline reset-filters" id="resetFilters">Limpar filtros</button>
+      </aside>
+
+      <!-- Catálogo -->
+      <section id="catalog" class="catalog" aria-label="Catálogo">
+        <!-- Barra de ferramentas do catálogo -->
+        <div class="catalog-toolbar">
+          <div class="toolbar-left">
+            <span id="resultCount">0</span> produtos
+            <!-- Botão para abrir o painel de filtros em telas menores -->
+            <button id="btnFilters" class="btn ghost" aria-label="Abrir filtros" style="display:none; margin-left:12px;">Filtros</button>
+          </div>
+          <div class="toolbar-right">
+            <label class="sort-label">
+              Ordenar por:
+              <select id="sortSelect">
+                <option value="relevance">Relevância</option>
+                <option value="priceAsc">Preço: menor → maior</option>
+                <option value="priceDesc">Preço: maior → menor</option>
+                <option value="rating">Avaliação</option>
+                <option value="best">Mais vendidos</option>
+              </select>
+            </label>
+            <label class="perpage-label">
+              Mostrar:
+              <select id="perPageSelect">
+                <option value="12">12</option>
+                <option value="24">24</option>
+                <option value="48">48</option>
+              </select>
+            </label>
+            <div class="layout-switch" role="group" aria-label="Mudar layout">
+              <button class="btn ghost" id="gridView" aria-pressed="true" aria-label="Exibir em grade">▦</button>
+              <button class="btn ghost" id="listView" aria-pressed="false" aria-label="Exibir em lista">☰</button>
+            </div>
+          </div>
+        </div>
+        <!-- Lista de produtos dinamicamente -->
+        <div id="productGrid" class="products" aria-label="Lista de produtos"></div>
+        <!-- Paginação -->
+        <nav id="pagination" class="pagination" aria-label="Paginação"></nav>
+      </section>
+    </div>
+  </main>
+
+  <!-- Botão WhatsApp fixo -->
+  <a href="https://wa.me/5592999999999" target="_blank" rel="noopener noreferrer"
+     class="whatsapp-btn" aria-label="Falar no WhatsApp">💬</a>
+
+  <!-- Modal de Visualização Rápida -->
+  <div id="quickViewBackdrop" class="qv-modal hidden" aria-hidden="true">
+    <div class="qv-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="qvTitle" aria-describedby="qvDesc">
+      <button class="icon-btn qv-close" id="qvClose" aria-label="Fechar">✕</button>
+      <div class="qv-modal-body">
+        <figure class="qv-media">
+          <img id="qvImage" alt="" width="600" height="600" loading="lazy" />
+          <div class="qv-thumbnails" id="qvThumbs" aria-label="Imagens do produto"></div>
+        </figure>
+        <div class="qv-content">
+          <h2 id="qvTitle"></h2>
+          <div id="qvRating" class="rating"></div>
+          <p id="qvDesc" class="qv-desc"></p>
+          <div class="qv-prices">
+            <span class="old-price" id="qvOldPrice"></span>
+            <span class="new-price" id="qvNewPrice"></span>
+          </div>
+          <div class="qv-actions">
+            <button class="btn primary" id="qvAddToCart">Adicionar ao carrinho</button>
+            <!-- Bloco de cálculo de frete no modal de visualização rápida -->
+            <div class="shipping-calc">
+              <label for="qvCep">Calcular frete (CEP)</label>
+              <input id="qvCep" type="text" placeholder="Digite seu CEP" maxlength="9" />
+              <button class="btn secondary" id="qvCalcFrete">Calcular frete</button>
+              <div id="qvFreteResult" class="frete-result"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Drawer do carrinho -->
+  <div id="cartBackdrop" class="drawer-backdrop hidden" aria-hidden="true">
+    <aside id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <header class="cart-header">
+        <h2 id="cartTitle">Carrinho</h2>
+        <button class="icon-btn cart-close" id="cartClose" aria-label="Fechar carrinho">✕</button>
+      </header>
+      <div class="cart-body">
+        <ul id="cartItems" class="cart-items"></ul>
+        <div class="cart-summary">
+          <!-- Subtotal -->
+          <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+          <!-- Frete: atualizado após cálculo -->
+          <div class="cart-row"><span>Frete</span><span id="cartShipping">-</span></div>
+          <!-- Total final (subtotal + frete) -->
+          <div class="cart-row"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+          <!-- Campo de CEP e botão para calcular frete -->
+          <div class="cart-frete-input">
+            <label for="cartCep">CEP</label>
+            <input id="cartCep" type="text" placeholder="Digite seu CEP" maxlength="9" />
+            <button class="btn secondary" id="cartCalcFrete">Calcular frete</button>
+          </div>
+        <!-- Opções de frete (aparecem após cálculo) -->
+        <div id="cartFreteOptions" class="cart-frete-options"></div>
+          <!-- Cupom de desconto -->
+          <label class="cart-coupon" for="couponCode">Cupom</label>
+          <input id="couponCode" type="text" placeholder="Digite o cupom" />
+          <button class="btn apply-coupon" id="applyCoupon">Aplicar</button>
+        </div>
+      </div>
+      <footer class="cart-footer">
+        <!-- Botão para limpar carrinho -->
+        <button class="btn outline" id="clearCartBtn">Limpar carrinho</button>
+        <button class="btn primary checkout-btn" id="checkoutBtn">Finalizar compra</button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- Drawer de filtros (exibido apenas em telas menores) -->
+  <div id="filtersBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+
+  <!-- Marcação de organização (Schema.org). Fica oculta, mas melhora o SEO sem afetar o layout. -->
+  <div itemscope itemtype="https://schema.org/Organization" hidden>
+    <meta itemprop="name" content="Sandrinha Películas 3D" />
+    <!-- O URL é preenchido dinamicamente com a origem do site -->
+    <meta itemprop="url" id="orgUrl" content="" />
+  </div>
+
+  <!-- Botão flutuante do carrinho para mobile -->
+  <button id="mobileCartBtn" class="cart-float" aria-label="Abrir carrinho">
+    🛒
+    <span class="mobile-count" id="mobileCartCount">0</span>
+  </button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

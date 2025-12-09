@@ -1,0 +1,8 @@
+
+User-agent: *
+Disallow: /admin.html
+Disallow: /dashboard.html
+Disallow: /profile.html
+Disallow: /login.html
+Disallow: /api/
+Allow: /

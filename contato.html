@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sandrinha • Contato</title>
+  <!-- Descrição e SEO -->
+  <meta name="description" content="Entre em contato com a equipe da Sandrinha Películas 3D. Envie suas dúvidas, elogios ou sugestões." />
+  <!-- Permite indexação da página de contato pelos mecanismos de busca -->
+  <meta name="robots" content="index, follow" />
+  <!-- Open Graph padrão -->
+  <meta property="og:title" content="Sandrinha • Contato" />
+  <meta property="og:description" content="Fale conosco para dúvidas, suporte ou feedback." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og-default.jpg" />
+  <meta property="og:url" content="" />
+  <!-- Definições de canonical e atualização dinâmica -->
+  <link rel="canonical" href="" id="canonicalLink" />
+  <!-- Manifest e cor do tema para PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0d6efd" />
+  <!-- Atualização dinâmica de og:url, canonical e Schema.org movida para meta.js -->
+  <script src="meta.js" defer></script>
+  <!-- CSS principal do projeto -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Link de pular conteúdo para acessibilidade -->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <!-- Cabeçalho com logotipo e ações -->
+  <header class="header">
+    <a href="index.html" class="logo" aria-label="Sandrinha Películas 3D">Sandrinha</a>
+    <nav class="actions" aria-label="Ações">
+      <!-- Ícone de telefone indica página de contato e fica marcado como atual -->
+      <a class="icon-btn" id="q2ContactLink" href="contato.html" aria-label="Contato" aria-current="page">📞</a>
+      <!-- Link para área do usuário; exibido quando usuário não está autenticado -->
+      <a class="icon-btn" id="q2AccountLink" href="cadastro.html" aria-label="Minha conta">👤</a>
+      <!-- Carrinho é opcional no contato; mantido oculto até ser controlado via script.js -->
+      <button class="icon-btn cart-btn" id="btnCart" aria-label="Abrir carrinho" style="display:none">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-count" id="cartCount" aria-live="polite" aria-atomic="true">0</span>
+      </button>
+      <!-- Botão de alternar tema -->
+      <button class="icon-btn" id="themeToggle" aria-label="Alternar tema">
+        <span aria-hidden="true">🌓</span>
+      </button>
+    </nav>
+  </header>
+  <!-- Navegação principal -->
+  <nav class="q2-main-nav" aria-label="Navegação principal">
+    <a href="index.html" class="q2-nav-link">Home</a>
+    <a href="index.html#catalog" class="q2-nav-link">Catálogo</a>
+    <a href="forum.html" class="q2-nav-link">Fórum</a>
+    <a href="cadastro.html" id="v3RegisterLink" class="q2-nav-link">Cadastro</a>
+    <!-- Links de admin e perfil são exibidos pelo script somente quando o usuário está autenticado -->
+    <a href="admin.html" id="v3AdminLink" class="q2-nav-link" style="display:none;">Admin</a>
+    <a href="profile.html" id="v3ProfileLink" class="q2-nav-link" style="display:none;">Perfil</a>
+    <span id="v3Greeting" class="q2-nav-link" style="display:none;"></span>
+    <a href="login.html" id="v3LoginLink" class="q2-nav-link">Login</a>
+    <button id="v3LogoutBtn" class="q2-nav-link btn-link" style="display:none;">Sair</button>
+  </nav>
+  <!-- Conteúdo principal -->
+  <main id="conteudo" tabindex="-1">
+    <section class="q2-page" id="contactPage">
+      <h1>Entre em contato</h1>
+      <p>Ficaremos felizes em ouvir você. Envie sua dúvida, elogio ou sugestão pelo formulário abaixo.</p>
+      <!-- Formulário de contato; IDs são usados por q2InitContactPage() no script -->
+      <form id="contactForm" class="q2-form">
+        <div class="q2-form-group">
+          <label for="contactName">Nome</label>
+          <input id="contactName" type="text" required />
+        </div>
+        <div class="q2-form-group">
+          <label for="contactEmail">E‑mail</label>
+          <input id="contactEmail" type="email" required />
+        </div>
+        <div class="q2-form-group">
+          <label for="contactWhatsapp">WhatsApp (opcional)</label>
+          <input id="contactWhatsapp" type="tel" placeholder="DDD + número" />
+        </div>
+        <div class="q2-form-group">
+          <label for="contactMessage">Mensagem</label>
+          <textarea id="contactMessage" rows="5" required></textarea>
+        </div>
+        <div class="q2-form-actions">
+          <button type="submit" class="btn primary">Enviar mensagem</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Botão flutuante do carrinho para mobile -->
+  <button id="mobileCartBtn" class="cart-float" aria-label="Abrir carrinho">
+    🛒
+    <span class="mobile-count" id="mobileCartCount">0</span>
+  </button>
+  <!-- Scripts -->
+  <script src="script.js" defer></script>
+  <!-- q2InitContactPage agora é inicializado pelo script principal (script.js) -->
+</body>
+</html>

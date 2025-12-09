@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sandrinha • Cadastro</title>
+  <!-- Metadados de cadastro -->
+  <meta name="description" content="Crie sua conta para acompanhar pedidos e receber novidades das Películas 3D Sandrinha." />
+  <meta property="og:title" content="Sandrinha • Cadastro" />
+  <meta property="og:description" content="Registre-se para acessar ofertas exclusivas e novidades." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og.jpg" />
+  <meta property="og:url" content="" />
+  <!-- Search engine directives -->
+  <meta name="robots" content="index, follow" />
+  <!-- Canonical URL will be set dynamically via JavaScript -->
+  <link rel="canonical" href="" id="canonicalLink" />
+  <!-- Manifest e cor do tema para PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0d6efd" />
+  <!-- Atualização dinâmica de og:url, canonical e Schema.org movida para meta.js -->
+  <script src="meta.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <header class="header">
+    <!-- Tornamos o logotipo um link para a página inicial para melhor navegação -->
+    <!-- Ajuste da aria-label para refletir corretamente a marca -->
+    <a href="index.html" class="logo" aria-label="Sandrinha Películas 3D">Sandrinha</a>
+    <nav class="actions" aria-label="Ações">
+      <a class="icon-btn" id="q2ContactLink" href="contato.html" aria-label="Contato">📞</a>
+      <a class="icon-btn" id="q2AccountLink" href="cadastro.html" aria-label="Minha conta" aria-current="page">👤</a>
+      <button class="icon-btn cart-btn" id="btnCart" aria-label="Abrir carrinho" style="display:none">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-count" id="cartCount" aria-live="polite" aria-atomic="true">0</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Alternar tema">
+        <span aria-hidden="true">🌓</span>
+      </button>
+    </nav>
+  </header>
+  <nav class="q2-main-nav" aria-label="Navegação principal">
+    <a href="index.html" class="q2-nav-link">Home</a>
+    <a href="index.html#catalog" class="q2-nav-link">Catálogo</a>
+    <a href="forum.html" class="q2-nav-link">Fórum</a>
+    <!-- Inclui ID para controle de visibilidade pelo script -->
+    <a href="cadastro.html" id="v3RegisterLink" class="q2-nav-link" aria-current="page">Cadastro</a>
+    <!-- Links de admin/login/logout -->
+    <!-- Inicia oculto até o script verificar se o usuário tem privilégio de administrador -->
+    <a href="admin.html" id="v3AdminLink" class="q2-nav-link" style="display:none;">Admin</a>
+    <a href="profile.html" id="v3ProfileLink" class="q2-nav-link" style="display:none;">Perfil</a>
+    <span id="v3Greeting" class="q2-nav-link" style="display:none;"></span>
+    <a href="login.html" id="v3LoginLink" class="q2-nav-link">Login</a>
+    <button id="v3LogoutBtn" class="q2-nav-link btn-link" style="display:none;">Sair</button>
+  </nav>
+  <main id="conteudo" tabindex="-1">
+    <section class="q2-page">
+      <h1>Cadastro</h1>
+      <p>Crie sua conta para agilizar seus próximos pedidos e receber ofertas exclusivas.</p>
+      <form id="cadastroForm" class="q2-form" novalidate>
+        <div class="q2-form-group">
+          <label for="cadastroName">Nome</label>
+          <input id="cadastroName" name="name" type="text" required autocomplete="name" />
+        </div>
+        <div class="q2-form-group">
+          <label for="cadastroEmail">E-mail</label>
+          <input id="cadastroEmail" name="email" type="email" required autocomplete="email" />
+        </div>
+        <div class="q2-form-group">
+          <label for="cadastroPassword">Senha</label>
+          <div class="password-wrapper">
+            <input id="cadastroPassword" name="password" type="password"
+                   required
+                   minlength="8"
+                   pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}"
+                   title="Use pelo menos 8 caracteres com letras maiúsculas, minúsculas e números."
+                   autocomplete="new-password" />
+            <!-- Botão de alternância de visibilidade da senha -->
+            <button type="button" id="toggleCadastroPassword" class="password-toggle" aria-label="Mostrar senha">Mostrar</button>
+          </div>
+        </div>
+        <div class="q2-form-group q2-form-checkbox">
+          <input id="cadastroTerms" name="terms" type="checkbox" />
+          <label for="cadastroTerms">Aceito os termos de uso</label>
+        </div>
+        <div class="q2-form-actions">
+          <button type="submit" class="btn primary">Cadastrar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Botão flutuante do carrinho para mobile -->
+  <button id="mobileCartBtn" class="cart-float" aria-label="Abrir carrinho">
+    🛒
+    <span class="mobile-count" id="mobileCartCount">0</span>
+  </button>
+  <script src="script.js" defer></script>
+</body>
+</html>

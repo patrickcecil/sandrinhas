@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sandrinha • Perfil</title>
+  <meta name="description" content="Gerencie seus dados de perfil, pedidos e preferências." />
+  <meta property="og:title" content="Sandrinha • Perfil" />
+  <meta property="og:description" content="Área do usuário para atualizar informações pessoais e visualizar pedidos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og-default.jpg" />
+  <meta property="og:url" content="" />
+  <!-- Search engine directives: esta página de perfil é privada, portanto não indexe -->
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- Canonical URL will be set dynamically via JavaScript -->
+  <link rel="canonical" href="" id="canonicalLink" />
+  <!-- Manifest e cor do tema para PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0d6efd" />
+  <!-- Substitui o script inline por meta.js para atualizar og:url e canonical de forma segura -->
+  <script src="meta.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <header class="header">
+    <!-- Logotipo agora é um link para a página inicial -->
+    <!-- Ajuste da aria-label para refletir corretamente a marca -->
+    <a href="index.html" class="logo" aria-label="Sandrinha Películas 3D">Sandrinha</a>
+    <nav class="actions" aria-label="Ações">
+      <!-- Ícone de telefone leva à página de contato -->
+      <a class="icon-btn" id="q2ContactLink" href="contato.html" aria-label="Contato">📞</a>
+      <a class="icon-btn" id="q2AccountLink" href="profile.html" aria-label="Minha conta" aria-current="page">👤</a>
+      <button class="icon-btn cart-btn" id="btnCart" aria-label="Abrir carrinho" style="display:none">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-count" id="cartCount" aria-live="polite" aria-atomic="true">0</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Alternar tema">
+        <span aria-hidden="true">🌓</span>
+      </button>
+    </nav>
+  </header>
+  <nav class="q2-main-nav" aria-label="Navegação principal">
+    <a href="index.html" class="q2-nav-link">Home</a>
+    <a href="index.html#catalog" class="q2-nav-link">Catálogo</a>
+    <!-- Padroniza o texto do link do fórum para consistência -->
+    <a href="forum.html" class="q2-nav-link">Fórum</a>
+    <a href="cadastro.html" id="v3RegisterLink" class="q2-nav-link">Cadastro</a>
+    <!-- O link de admin inicia oculto até que o script confirme sessão de administrador -->
+    <a href="admin.html" id="v3AdminLink" class="q2-nav-link" style="display:none;">Admin</a>
+    <a href="profile.html" id="v3ProfileLink" class="q2-nav-link" aria-current="page">Perfil</a>
+    <span id="v3Greeting" class="q2-nav-link" style="display:none;"></span>
+    <a href="login.html" id="v3LoginLink" class="q2-nav-link">Login</a>
+    <button id="v3LogoutBtn" class="q2-nav-link btn-link" style="display:none;">Sair</button>
+  </nav>
+  <main id="conteudo" tabindex="-1">
+    <section class="q2-page" id="profilePage">
+      <h1>Meu perfil</h1>
+      <p id="profileGreeting" style="font-weight:600; font-size:1.2rem;"></p>
+      <h2>Dados pessoais</h2>
+      <form id="profileForm" class="q2-form" novalidate>
+        <div class="q2-form-group">
+          <label for="profileName">Nome</label>
+          <input id="profileName" name="name" type="text" required autocomplete="name" />
+        </div>
+        <div class="q2-form-group">
+          <label for="profileEmail">E-mail</label>
+          <input id="profileEmail" name="email" type="email" required autocomplete="email" />
+        </div>
+        <div class="q2-form-actions">
+          <button type="submit" class="btn primary">Salvar alterações</button>
+        </div>
+      </form>
+      <h2>Alterar senha</h2>
+      <form id="changePasswordForm" class="q2-form" novalidate>
+        <div class="q2-form-group">
+          <label for="currentPassword">Senha atual</label>
+          <input id="currentPassword" name="currentPassword" type="password" required autocomplete="current-password" />
+        </div>
+        <div class="q2-form-group">
+          <label for="newPassword">Nova senha</label>
+          <input id="newPassword" name="newPassword" type="password" required minlength="8" autocomplete="new-password" />
+        </div>
+        <div class="q2-form-group">
+          <label for="confirmPassword">Confirmar nova senha</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" required minlength="8" autocomplete="new-password" />
+        </div>
+        <div class="q2-form-actions">
+          <button type="submit" class="btn primary">Atualizar senha</button>
+        </div>
+      </form>
+      <h2>Sessões ativas</h2>
+      <div id="sessionList">
+        <p>Carregando...</p>
+      </div>
+      <h2>Meus pedidos</h2>
+      <div id="orderList">
+        <p>Carregando pedidos...</p>
+      </div>
+    <!-- Seções de participação no fórum -->
+    <h2>Meus tópicos</h2>
+    <div id="userTopicsList">
+      <p>Carregando...</p>
+    </div>
+    <h2>Minhas respostas</h2>
+    <div id="userCommentsList">
+      <p>Carregando...</p>
+    </div>
+    </section>
+  </main>
+  <!-- Botão flutuante do carrinho para mobile -->
+  <button id="mobileCartBtn" class="cart-float" aria-label="Abrir carrinho">
+    🛒
+    <span class="mobile-count" id="mobileCartCount">0</span>
+  </button>
+  <script src="script.js" defer></script>
+</body>
+</html>

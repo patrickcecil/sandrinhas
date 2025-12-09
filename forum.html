@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sandrinha • Fórum</title>
+  <!-- Descrição e Open Graph -->
+  <meta name="description" content="Participe do Fórum Sandrinha's para tirar dúvidas, compartilhar tutoriais e encontrar dicas sobre películas 3D." />
+  <meta property="og:title" content="Sandrinha • Fórum" />
+  <meta property="og:description" content="Entre no Fórum Sandrinha's: um espaço para aprender, ensinar e discutir temas sobre películas 3D." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="" />
+  <!-- Search engine directives -->
+  <meta name="robots" content="index, follow" />
+  <!-- Canonical URL will be set dynamically via JavaScript -->
+  <link rel="canonical" href="" id="canonicalLink" />
+  <!-- Manifest e cor do tema para PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0d6efd" />
+  <!-- Atualiza imagem OG para versão com dimensões recomendadas -->
+  <meta property="og:image" content="assets/og-default.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <!-- Twitter card para imagem grande -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Importa o CSS geral do projeto -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Atualização dinâmica de og:url, canonical e Schema.org movida para meta.js -->
+  <script src="meta.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <!-- Cabeçalho reutilizado da home -->
+  <header class="header">
+    <!-- Torna o logotipo clicável levando de volta à página inicial -->
+    <!-- Ajuste da aria-label para refletir corretamente a marca -->
+    <a href="index.html" class="logo" aria-label="Sandrinha Películas 3D">Sandrinha</a>
+    <nav class="actions" aria-label="Ações">
+      <!-- Ícone de telefone para acessar o formulário de contato -->
+      <a class="icon-btn" id="q2ContactLink" href="contato.html" aria-label="Contato">📞</a>
+      <a class="icon-btn" id="q2AccountLink" href="cadastro.html" aria-label="Minha conta">👤</a>
+      <!-- Carrinho permanece para consistência visual -->
+      <button class="icon-btn cart-btn" id="btnCart" aria-label="Abrir carrinho" style="display:none">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-count" id="cartCount" aria-live="polite" aria-atomic="true">0</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Alternar tema">
+        <span aria-hidden="true">🌓</span>
+      </button>
+    </nav>
+  </header>
+  <!-- Navegação principal -->
+    <nav class="q2-main-nav" aria-label="Navegação principal">
+    <a href="index.html" class="q2-nav-link">Home</a>
+    <a href="index.html#catalog" class="q2-nav-link">Catálogo</a>
+    <!-- Padroniza o texto do link do fórum para consistência -->
+    <a href="forum.html" class="q2-nav-link" aria-current="page">Fórum</a>
+    <a href="cadastro.html" id="v3RegisterLink" class="q2-nav-link">Cadastro</a>
+    <!-- Links de admin/login/logout -->
+    <!-- O link de admin inicia oculto para evitar que usuários não administradores o vejam até a verificação de sessão -->
+    <a href="admin.html" id="v3AdminLink" class="q2-nav-link" style="display:none;">Admin</a>
+    <a href="profile.html" id="v3ProfileLink" class="q2-nav-link" style="display:none;">Perfil</a>
+    <span id="v3Greeting" class="q2-nav-link" style="display:none;"></span>
+    <a href="login.html" id="v3LoginLink" class="q2-nav-link">Login</a>
+    <button id="v3LogoutBtn" class="q2-nav-link btn-link" style="display:none;">Sair</button>
+  </nav>
+  <main id="conteudo" tabindex="-1">
+    <section class="forum-page">
+      <h1>Fórum Sandrinha's</h1>
+      <!-- Alerta para avisos importantes -->
+      <div class="forum-alert" id="forumAlert"></div>
+      <!-- Controles de filtro e busca -->
+      <div class="forum-controls">
+        <label for="forumCategory">Categoria:</label>
+        <select id="forumCategory" class="forum-select">
+          <option value="">Todas</option>
+          <option value="duvidas">Dúvidas</option>
+          <option value="tutoriais">Tutoriais</option>
+        </select>
+        <input id="forumSearch" type="search" placeholder="Buscar tópicos..." />
+        <button id="forumNewBtn" class="btn primary">Novo Tópico</button>
+      </div>
+      <!-- Lista de tópicos -->
+      <div id="forumTopics" class="forum-topics"></div>
+      <!-- Formulário de novo tópico -->
+      <div id="forumNewTopic" class="forum-new-topic" style="display:none;">
+        <h2>Novo Tópico</h2>
+        <form id="forumNewForm" class="forum-form" novalidate>
+          <div class="forum-form-group">
+            <label for="forumNewTitle">Título</label>
+            <input id="forumNewTitle" type="text" required />
+          </div>
+          <div class="forum-form-group">
+            <label for="forumNewCategory">Categoria</label>
+            <select id="forumNewCategory" required>
+              <option value="duvidas">Dúvidas</option>
+              <option value="tutoriais">Tutoriais</option>
+            </select>
+          </div>
+          <div class="forum-form-group">
+            <label for="forumNewContent">Conteúdo</label>
+            <textarea id="forumNewContent" rows="6" required></textarea>
+          </div>
+          <div class="forum-form-actions">
+            <button type="submit" class="btn primary">Publicar</button>
+            <button type="button" id="forumCancelBtn" class="btn outline">Cancelar</button>
+          </div>
+        </form>
+      </div>
+      <!-- Visualização de tópico -->
+      <div id="forumTopicView" class="forum-topic-view" style="display:none;"></div>
+      <!-- Conteúdo enriquecedor -->
+      <section class="forum-rich-content">
+        <h2>Conteúdo Enriquecedor</h2>
+        <ul>
+          <li><strong>Como otimizar seus scripts:</strong> dicas para acelerar suas consultas e manipulações.</li>
+          <li><strong>Tutoriais de customização:</strong> aprenda a personalizar películas com efeitos avançados.</li>
+          <li><strong>Resolução de dúvidas:</strong> tópicos em destaque com perguntas e respostas da comunidade.</li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <!-- Botão flutuante do carrinho para mobile -->
+  <button id="mobileCartBtn" class="cart-float" aria-label="Abrir carrinho">
+    🛒
+    <span class="mobile-count" id="mobileCartCount">0</span>
+  </button>
+  <script src="script.js" defer></script>
+
+  <!-- Marcação da organização (Schema.org). Fica oculta para melhorar SEO -->
+  <div itemscope itemtype="https://schema.org/Organization" hidden>
+    <meta itemprop="name" content="Sandrinha Películas 3D" />
+    <meta itemprop="url" id="orgUrlForum" content="" />
+  </div>
+</body>
+</html>

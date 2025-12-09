@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sandrinha • Admin de Imagens</title>
+  <!-- Metadados do admin -->
+  <meta name="description" content="Administre as imagens da galeria e do catálogo: adicione, exclua, reordene e exporte ou importe backups." />
+  <meta property="og:title" content="Sandrinha • Admin de Imagens" />
+  <meta property="og:description" content="Ferramenta interna para gerenciar as imagens usadas no catálogo." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="" />
+  <!-- Search engine directives: página administrativa, portanto não indexar -->
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- Canonical URL will be set dynamically via JavaScript -->
+  <link rel="canonical" href="" id="canonicalLink" />
+  <!-- Manifest e cor do tema para PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0d6efd" />
+  <!-- Atualização dinâmica de og:url, canonical e Schema.org movida para meta.js -->
+  <script src="meta.js" defer></script>
+  <!-- Atualiza imagem OG para versão com dimensões recomendadas -->
+  <meta property="og:image" content="assets/og-default.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <!-- Twitter card para imagem grande -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Biblioteca de gráficos Chart.js para o painel de estatísticas.  Usamos o atributo
+       defer para garantir que o script seja carregado após o HTML ser
+       processado, melhorando a performance de carregamento. -->
+  <!-- Biblioteca Chart.js para gráficos (versão fixa para consistência) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <header class="header">
+    <!-- O logotipo se tornou um link para voltar à página inicial -->
+    <!-- Ajuste da aria-label para refletir corretamente a marca -->
+    <a href="index.html" class="logo" aria-label="Sandrinha Películas 3D">Sandrinha</a>
+    <nav class="actions" aria-label="Ações">
+      <a class="icon-btn" id="q2ContactLink" href="contato.html" aria-label="Contato">📞</a>
+      <a class="icon-btn" id="q2AccountLink" href="cadastro.html" aria-label="Minha conta">👤</a>
+      <!-- O carrinho é oculto nesta página, mas mantemos a marcação para consistência -->
+      <button class="icon-btn cart-btn" id="btnCart" aria-label="Abrir carrinho" style="display:none">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-count" id="cartCount" aria-live="polite" aria-atomic="true">0</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Alternar tema">
+        <span aria-hidden="true">🌓</span>
+      </button>
+    </nav>
+  </header>
+  <nav class="q2-main-nav" aria-label="Navegação principal">
+    <a href="index.html" class="q2-nav-link">Home</a>
+    <a href="index.html#catalog" class="q2-nav-link">Catálogo</a>
+    <a href="forum.html" class="q2-nav-link">Fórum</a>
+    <a href="cadastro.html" id="v3RegisterLink" class="q2-nav-link">Cadastro</a>
+    <!-- Link admin com id para controle -->
+    <a href="admin.html" id="v3AdminLink" class="q2-nav-link" aria-current="page">Admin</a>
+    <a href="profile.html" id="v3ProfileLink" class="q2-nav-link" style="display:none;">Perfil</a>
+    <span id="v3Greeting" class="q2-nav-link" style="display:none;"></span>
+    <!-- Login/Logout links -->
+    <a href="login.html" id="v3LoginLink" class="q2-nav-link">Login</a>
+    <button id="v3LogoutBtn" class="q2-nav-link btn-link" style="display:none;">Sair</button>
+  </nav>
+  <main id="conteudo" tabindex="-1">
+    <section class="q2-page">
+      <h1>Painel de Administração</h1>
+      <p>Gerencie imagens, visualize estatísticas e acompanhe logs do sistema. As alterações de imagens são salvas no seu navegador.</p>
+      <div class="q2-gallery-controls">
+        <label class="btn primary">
+          Adicionar imagens
+          <input type="file" id="q2FileInput" accept="image/*" multiple hidden />
+        </label>
+        <button type="button" id="q2ImportJson" class="btn outline">Importar JSON</button>
+        <input type="file" id="q2ImportInput" accept="application/json" hidden />
+        <button type="button" id="q2ExportJson" class="btn outline">Exportar JSON</button>
+        <button type="button" id="q2ClearGallery" class="btn ghost">Limpar tudo</button>
+        <div id="q2GalleryMsg" class="q2-gallery-msg" aria-live="polite"></div>
+      </div>
+      <ul id="q2GalleryList" class="q2-gallery-list"></ul>
+    </section>
+
+    <!-- Painel de estatísticas (visível apenas para admin) -->
+    <section id="statsSection" class="q2-page" style="margin-top:2rem;">
+      <h2>Estatísticas do sistema</h2>
+      <p>Visão geral das métricas de usuários, pedidos, logs e produtos.</p>
+      <canvas id="statsChart" width="400" height="200" aria-label="Gráfico de estatísticas"></canvas>
+      <!-- Novo gráfico para vendas diárias -->
+      <h3 style="margin-top:1rem;">Vendas diárias</h3>
+      <canvas id="salesChart" width="400" height="200" aria-label="Gráfico de vendas diárias"></canvas>
+
+      <!-- Resumo de receita: total, quantidade de pedidos e ticket médio -->
+      <h3 style="margin-top:1rem;">Resumo de vendas</h3>
+      <div id="adminMetricsSummary" class="admin-metrics-summary" style="display:flex; flex-wrap:wrap; gap:1rem; margin-top:0.5rem;">
+        <div><strong>Total de vendas:</strong> R$ <span id="adminTotalRevenue">0,00</span></div>
+        <div><strong>Qtde de pedidos:</strong> <span id="adminOrderCount">0</span></div>
+        <div><strong>Ticket médio:</strong> R$ <span id="adminAverageTicket">0,00</span></div>
+      </div>
+    </section>
+
+    <!-- Logs recentes -->
+    <section id="logsSection" class="q2-page" style="margin-top:2rem;">
+      <h2>Logs recentes</h2>
+      <p>Últimos eventos registrados pelo sistema.</p>
+      <div class="admin-logs-controls" style="margin-bottom:0.5rem; display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+        <label for="logsSearch" style="font-weight:bold;">Filtrar:</label>
+        <input type="text" id="logsSearch" placeholder="Buscar por ação ou detalhes" style="flex:1; min-width:200px;" />
+        <button type="button" id="logsExportBtn" class="btn outline" style="white-space:nowrap;">Exportar CSV</button>
+      </div>
+      <ul id="logsList" class="logs-list"></ul>
+    </section>
+
+    <!-- Métricas de desempenho (visível somente para admin) -->
+    <section id="metricsSection" class="q2-page" style="margin-top:2rem; display:none;">
+      <h2>Métricas de desempenho</h2>
+      <p>Resumo das latências das requisições ao servidor.</p>
+      <div id="metricsContainer" class="admin-metrics">
+        <div><strong>Total de requisições:</strong> <span id="metricsTotal">0</span></div>
+        <div><strong>Média (ms):</strong> <span id="metricsAverage">0</span></div>
+        <div><strong>P95 (ms):</strong> <span id="metricsP95">0</span></div>
+        <div><strong>P99 (ms):</strong> <span id="metricsP99">0</span></div>
+      </div>
+    </section>
+
+    <!-- Pedidos (Admin) -->
+    <section id="ordersSection" class="q2-page" style="margin-top:2rem; display:none;">
+      <h2>Pedidos</h2>
+      <p>Gerencie os pedidos realizados por clientes: veja detalhes, filtre por período e status.</p>
+      <form id="ordersFilterForm" class="admin-orders-filter" onsubmit="return false;" style="margin-bottom:1rem;">
+        <label>De: <input type="date" id="ordersStartDate" /></label>
+        <label>Até: <input type="date" id="ordersEndDate" /></label>
+        <label>Status:
+          <select id="ordersStatusFilter">
+            <option value="">Todos</option>
+            <option value="novo">Novo</option>
+            <option value="confirmado">Confirmado</option>
+            <option value="enviado">Enviado</option>
+          </select>
+        </label>
+        <button type="button" id="ordersFilterBtn" class="btn outline">Filtrar</button>
+        <button type="button" id="ordersRefreshBtn" class="btn ghost">Limpar</button>
+      </form>
+      <div style="overflow-x:auto;">
+        <table id="ordersTable" class="admin-orders-table">
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th>Cliente</th>
+              <th>Data</th>
+              <th>Total</th>
+              <th>Itens</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="7">Carregando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>

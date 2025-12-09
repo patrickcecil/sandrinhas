@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sandrinha • Dashboard</title>
+  <!-- Descrição e Open Graph para o dashboard -->
+  <meta name="description" content="Visão geral de vendas, despesas e lucros da loja Sandrinha Películas 3D." />
+  <meta property="og:title" content="Sandrinha • Dashboard" />
+  <meta property="og:description" content="Acompanhe o faturamento, as despesas e as principais métricas de vendas em um painel interativo." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og.jpg" />
+  <!-- Diretivas de SEO e atualização dinâmica de URL -->
+  <meta property="og:url" content="" />
+  <!-- Esta página é interna; portanto, não indexar nos buscadores -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="" id="canonicalLink" />
+  <!-- Manifest e cor do tema para PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0d6efd" />
+  <!-- Atualização dinâmica de og:url, canonical e Schema.org movida para meta.js -->
+  <script src="meta.js" defer></script>
+  <!-- Estilos principais do site -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Bootstrap opcional para utilitários -->
+  <!-- Biblioteca Chart.js para gráficos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+  <!-- Script principal do site -->
+  <script src="script.js" defer></script>
+
+  <!-- Fonte Inter para tipografia moderna (fallback para fontes do sistema) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <!-- Cabeçalho reutilizado -->
+  <header class="header">
+    <!-- Logotipo clicável para retornar à página inicial -->
+    <a href="index.html" class="logo" aria-label="Sandrinha Películas 3D">Sandrinha</a>
+    <nav class="actions" aria-label="Ações">
+      <!-- Ícone de telefone leva ao formulário de contato -->
+      <a class="icon-btn" id="q2ContactLink" href="contato.html" aria-label="Contato">📞</a>
+      <a class="icon-btn" id="q2AccountLink" href="cadastro.html" aria-label="Minha conta" title="Minha conta">👤</a>
+      <!-- O carrinho não é exibido no dashboard, mas mantemos o elemento para consistência -->
+      <button class="icon-btn cart-btn" id="btnCart" aria-label="Abrir carrinho" title="Carrinho" style="display:none">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-count" id="cartCount" aria-live="polite" aria-atomic="true">0</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">
+        <span aria-hidden="true">🌓</span>
+      </button>
+    </nav>
+  </header>
+  <!-- Navegação principal -->
+  <nav class="q2-main-nav" aria-label="Navegação principal">
+    <a href="index.html" class="q2-nav-link">Home</a>
+    <a href="index.html#catalog" class="q2-nav-link">Catálogo</a>
+    <a href="forum.html" class="q2-nav-link">Fórum</a>
+    <a href="cadastro.html" id="v3RegisterLink" class="q2-nav-link">Cadastro</a>
+    <!-- Links de admin/login/logout/dashboard -->
+    <a href="dashboard.html" id="v3DashboardLink" class="q2-nav-link" aria-current="page" style="display:none;">Dashboard</a>
+    <!-- Inicia oculto; será exibido via JS apenas quando houver sessão de administrador -->
+    <a href="admin.html" id="v3AdminLink" class="q2-nav-link" style="display:none;">Admin</a>
+    <a href="login.html" id="v3LoginLink" class="q2-nav-link">Login</a>
+    <button id="v3LogoutBtn" class="q2-nav-link btn-link" style="display:none;">Sair</button>
+  </nav>
+  <main id="conteudo" tabindex="-1">
+    <section class="q2-page dashboard-page">
+      <h1>Dashboard de Vendas</h1>
+      <!-- Filtro por período (mês de início e fim) -->
+      <div class="dashboard-filter">
+        <label for="dashStartMonth">Início:</label>
+        <select id="dashStartMonth" aria-label="Mês inicial">
+          <option value="0">Jan</option>
+          <option value="1">Fev</option>
+          <option value="2">Mar</option>
+          <option value="3">Abr</option>
+          <option value="4">Mai</option>
+          <option value="5">Jun</option>
+          <option value="6">Jul</option>
+          <option value="7">Ago</option>
+          <option value="8">Set</option>
+          <option value="9">Out</option>
+          <option value="10">Nov</option>
+          <option value="11">Dez</option>
+        </select>
+        <label for="dashEndMonth">Fim:</label>
+        <select id="dashEndMonth" aria-label="Mês final">
+          <option value="0">Jan</option>
+          <option value="1">Fev</option>
+          <option value="2">Mar</option>
+          <option value="3">Abr</option>
+          <option value="4">Mai</option>
+          <option value="5">Jun</option>
+          <option value="6">Jul</option>
+          <option value="7">Ago</option>
+          <option value="8">Set</option>
+          <option value="9">Out</option>
+          <option value="10">Nov</option>
+          <option value="11">Dez</option>
+        </select>
+      </div>
+      <!-- Métricas principais -->
+      <div class="dashboard-cards">
+        <!-- Cartões de métricas principais -->
+        <!-- Receita total no período -->
+        <div class="dash-card card-revenue">
+          <h2 class="dash-title">Receita</h2>
+          <p class="dash-value" id="dashRevenue">R$ 0,00</p>
+          <small id="dashRevenueDelta" class="delta"></small>
+        </div>
+        <!-- Número de pedidos -->
+        <div class="dash-card card-orders">
+          <h2 class="dash-title">Pedidos</h2>
+          <p class="dash-value" id="dashOrders">0</p>
+          <small id="dashOrdersDelta" class="delta"></small>
+        </div>
+        <!-- Valor médio por pedido -->
+        <div class="dash-card card-ticket">
+          <h2 class="dash-title">Ticket Médio</h2>
+          <p class="dash-value" id="dashAvgTicket">R$ 0,00</p>
+          <small id="dashAvgTicketDelta" class="delta"></small>
+        </div>
+        <!-- Taxa de conversão (pedidos/visitas) -->
+        <div class="dash-card card-conversion">
+          <h2 class="dash-title">Conversão</h2>
+          <p class="dash-value" id="dashConversion">0%</p>
+          <small id="dashConversionDelta" class="delta"></small>
+        </div>
+        <!-- Itens por pedido -->
+        <div class="dash-card card-items">
+          <h2 class="dash-title">Itens por Pedido</h2>
+          <p class="dash-value" id="dashItemsPerOrder">0</p>
+          <small id="dashItemsPerOrderDelta" class="delta"></small>
+        </div>
+        <!-- Percentual de pedidos com cupom aplicado -->
+        <div class="dash-card card-coupon">
+          <h2 class="dash-title">% com Cupom</h2>
+          <p class="dash-value" id="dashCouponRate">0%</p>
+          <small id="dashCouponRateDelta" class="delta"></small>
+        </div>
+
+        <!-- Número total de visitas (estimado ou retornado pela API) -->
+        <div class="dash-card card-visits">
+          <h2 class="dash-title">Visitas</h2>
+          <p class="dash-value" id="dashVisits">0</p>
+          <small id="dashVisitsDelta" class="delta"></small>
+        </div>
+
+        <!-- Número total de usuários cadastrados -->
+        <div class="dash-card card-users">
+          <h2 class="dash-title">Usuários</h2>
+          <p class="dash-value" id="dashUsers">0</p>
+        </div>
+
+        <!-- Número total de produtos em catálogo -->
+        <div class="dash-card card-products">
+          <h2 class="dash-title">Produtos</h2>
+          <p class="dash-value" id="dashProducts">0</p>
+        </div>
+
+        <!-- Número total de logs do sistema -->
+        <div class="dash-card card-logs">
+          <h2 class="dash-title">Logs</h2>
+          <p class="dash-value" id="dashLogs">0</p>
+        </div>
+      </div>
+      <!-- Área de gráficos -->
+      <div class="dashboard-charts">
+        <!-- Gráfico combinado de pedidos (barras) e receita (linha) por mês -->
+        <div class="chart-card">
+          <h3>Pedidos e Receita (por mês)</h3>
+          <canvas id="chartMain" role="img" aria-label="Gráfico combinando barras de pedidos e linha de receita por mês"></canvas>
+        </div>
+        <!-- Gráfico de vendas por categoria ao longo do período (barras empilhadas) -->
+        <div class="chart-card">
+          <h3>Vendas por Categoria (por mês)</h3>
+          <canvas id="chartCategories" role="img" aria-label="Gráfico de barras empilhadas mostrando vendas por categoria e mês"></canvas>
+        </div>
+      </div>
+      <!-- Tabela de produtos -->
+      <div class="dashboard-table">
+        <h3>Análise por Produto</h3>
+        <!-- Controles da tabela: campo de busca -->
+        <div class="dash-table-controls">
+          <label for="dashSearch" class="sr-only">Buscar produto</label>
+          <input type="search" id="dashSearch" class="dash-search" placeholder="Buscar produto..." />
+          <!-- Botão para exportar dados da tabela em CSV -->
+          <button id="dashExportCsv" class="btn-export-csv" type="button">Exportar CSV</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <caption class="sr-only">Tabela listando os produtos com respectiva receita e participação percentual no total de vendas.</caption>
+            <thead>
+              <tr>
+                <!-- Os cabeçalhos têm papel de botão para ordenar -->
+                <th id="dashHeaderName" role="button" tabindex="0">
+                  Produto <span class="sort-indicator" aria-hidden="true"></span>
+                </th>
+                <th id="dashHeaderRevenue" role="button" tabindex="0">
+                  Receita <span class="sort-indicator" aria-hidden="true"></span>
+                </th>
+                <th id="dashHeaderPercent" role="button" tabindex="0">
+                  % <span class="sort-indicator" aria-hidden="true"></span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="dashTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Botão flutuante do carrinho para mobile -->
+  <button id="mobileCartBtn" class="cart-float" aria-label="Abrir carrinho">
+    🛒
+    <span class="mobile-count" id="mobileCartCount">0</span>
+  </button>
+  <!-- Botão WhatsApp fixo -->
+  <a href="https://wa.me/5592999999999" target="_blank" rel="noopener noreferrer"
+     class="whatsapp-btn" aria-label="Falar no WhatsApp">💬</a>
+</body>
+</html>
